@@ -139,8 +139,11 @@ def sign(manifest: dict, integrity: dict, key_path: str) -> dict:
         hashlib.sha256(raw_pub).digest()
     ).rstrip(b"=").decode("ascii")
     return {
+        "$schema": "https://dian115.example/schemas/plugin-signature-v1.json",
         "schema_version": 1,
-        "algorithm": "ed25519",
+        "algorithm": "Ed25519",
+        "canonicalization": "RFC8785-JCS",
+        "domain": "DIAN115-PLUGIN-PACKAGE-V1",
         "key_id": key_id,
         "public_key": base64.urlsafe_b64encode(raw_pub).rstrip(b"=").decode("ascii"),
         "signature": base64.urlsafe_b64encode(sig).rstrip(b"=").decode("ascii"),
@@ -180,8 +183,11 @@ def main():
         print(f"signed with key_id {sig['key_id']}")
     else:
         write_json(DIST / "signature.json", {
+            "$schema": "https://dian115.example/schemas/plugin-signature-v1.json",
             "schema_version": 1,
-            "algorithm": "ed25519",
+            "algorithm": "Ed25519",
+            "canonicalization": "RFC8785-JCS",
+            "domain": "DIAN115-PLUGIN-PACKAGE-V1",
             "key_id": "ed25519:PLACEHOLDER",
             "public_key": "",
             "signature": "",

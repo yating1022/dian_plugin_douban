@@ -16,7 +16,7 @@
       "homepage": "https://github.com/yating1022/dian_plugin_douban",
       "package_url": "https://github.com/yating1022/dian_plugin_douban/releases/download/v0.1.0/dian_plugin_douban.d115p",
       "icon_url": "",
-      "sha256": "24cf0d4d4a7b3b7c3dbe93d8925659fa2c38cb9764fec80e40f669e3488ec3aa",
+      "sha256": "cb2e46647be70f25b834e15cca83b73328d4fc298a1984b8052a0a2b2d8d0eca",
       "capabilities": [
         {
           "capability": "network.http",
