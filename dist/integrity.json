@@ -9,13 +9,13 @@
     },
     {
       "path": "manifest.json",
-      "size": 1841,
-      "sha256": "c09c4f24048cc154131bb037c0b092137354cec5c9f94401db9e5b1d980dfa3c"
+      "size": 2009,
+      "sha256": "dc64640e6ae2a432f20b34cedc5a698897e4224fbd19bc359ac2617b195e9af3"
     },
     {
       "path": "runtime/plugin.wasm",
-      "size": 33609,
-      "sha256": "3266d5f2077b6d9dca92b2feaa1e4b67f8eafe996b9f719c48c144a7cde766f5"
+      "size": 33783,
+      "sha256": "df9690e3c254895f4af709175fe2d9645caef2f33482ca05846ad1205c0ab5f3"
     },
     {
       "path": "ui/schema.json",

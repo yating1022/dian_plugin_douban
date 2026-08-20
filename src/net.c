@@ -27,9 +27,10 @@ int host_request(const char *method, const char *path,
                  char *resp, size_t resp_cap, size_t *resp_len);
 
 /* 网络请求用的大响应缓冲。
- * 2MB 网络 body 以 base64 返回时 JSON ≈ 2.7MB, 故需要 3MB。
- * (max_response_bytes=2MB 由 host 截断, body 最大 2MB) */
-#define NET_RESP_SIZE (3u * 1024u * 1024u)
+ * 真实链路双重 base64: host 返回 {body_base64: base64({data:{body:{data: base64(2MB)}}})}
+ *   外层信封 ≈ (2.7MB 内层 JSON) × 4/3 ≈ 3.6MB, 故需要 4MB。
+ * (max_response_bytes=2MB 由 host 截断, 实际 body 最大 2MB) */
+#define NET_RESP_SIZE (4u * 1024u * 1024u)
 static char net_resp[NET_RESP_SIZE];
 /* body 解码目标 (静态复用; 2MB 网络 body base64 解码后略超 2MB, 多留 64KB) */
 static char decoded_body[PLUGIN_MAX_RESPONSE_BYTES + 65536];

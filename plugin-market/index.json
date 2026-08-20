@@ -10,13 +10,13 @@
     {
       "id": "dev.fruits.doubanwish",
       "name": "豆瓣想看自动订阅",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "直连豆瓣网页监控用户的想看列表，自动在 DIAN115 中创建订阅",
       "author": "FruitSalvage",
       "homepage": "https://github.com/yating1022/dian_plugin_douban",
-      "package_url": "https://github.com/yating1022/dian_plugin_douban/releases/download/v0.1.0/dian_plugin_douban.d115p",
+      "package_url": "https://github.com/yating1022/dian_plugin_douban/releases/download/v0.1.1/dian_plugin_douban.d115p",
       "icon_url": "",
-      "sha256": "cb2e46647be70f25b834e15cca83b73328d4fc298a1984b8052a0a2b2d8d0eca",
+      "sha256": "18b6ddfa5044d4584be620d71a8081193652ed2358f80f570168ecef701075ac",
       "capabilities": [
         {
           "capability": "network.http",

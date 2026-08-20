@@ -41,9 +41,16 @@ const fetchedDouban = new Set(); // 记录被访问的豆瓣 URL (验证分页)
 let profiles = [];
 
 /* ---------- host_call 实现 ---------- */
+/* 模拟真实 DIAN115 host: 响应是信封 {status, headers, body_base64},
+ * 真正 body base64 编码在 body_base64 里。 */
 function respond(ctx, payload, status) {
   const body = JSON.stringify(payload);
-  const bytes = encoder.encode(body);
+  const envelope = JSON.stringify({
+    status,
+    headers: {},
+    body_base64: Buffer.from(body, 'utf8').toString('base64'),
+  });
+  const bytes = encoder.encode(envelope);
   if (bytes.length > ctx.respCap) {
     ctx.log(`host_call: response ${bytes.length} > cap ${ctx.respCap}`);
     return (BigInt(1) << 32n) | BigInt(bytes.length); // insufficient

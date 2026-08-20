@@ -1,7 +1,10 @@
 {
+  "$schema": "https://dian115.example/schemas/plugin-signature-v1.json",
   "schema_version": 1,
-  "algorithm": "ed25519",
+  "algorithm": "Ed25519",
+  "canonicalization": "RFC8785-JCS",
+  "domain": "DIAN115-PLUGIN-PACKAGE-V1",
   "key_id": "ed25519:XOgpd9m3bYatxKU3XYscn9HYS29dqxm7fw9pIrAC2GM",
   "public_key": "oYPX_4NhG9fFkWPsjc8mPnWrc0MFyaEjY7g92Uha7dE",
-  "signature": "6O41k2zat03q29t9cFXDzweLqDVEXOOmtzOb4A8JXsGZfWNZnyhF1GE-wXn7pDC7Ednu3WptiT-UsFP9AaTZAg"
+  "signature": "PvXM_5HBy5mIcCm5miOKg67hASqYpvkM2r7iWfQTeKxNfP5S31KeH0yJEIySR3Dt95o_92rLEZF-OsrSZmm3Aw"
 }

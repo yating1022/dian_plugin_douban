@@ -11,6 +11,7 @@
  */
 #include "plugin.h"
 #include "buf.h"
+#include "json.h"
 
 /* ---- 导入声明 (模块名 dian115) ---- */
 __attribute__((import_module("dian115"), import_name("host_call")))
@@ -165,6 +166,26 @@ int host_request(const char *method, const char *path,
     uint32_t out_len = (uint32_t)((uint64_t)result & 0xFFFFFFFFu);
 
     if (status == HOST_CALL_STATUS_OK) {
+        /* DIAN115 host 响应是信封: {"status":..., "headers":{...}, "body_base64":"..."}
+         * 真正的 API 响应体 base64 编码在 body_base64 里, 需解包后返回给下游。
+         * 若响应不是信封 (如 mock/旧 host 返回裸 body), 原样透传。 */
+        int env_root = json_parse(resp, out_len);
+        if (env_root >= 0) {
+            int b64_node = json_obj_gets(env_root, "body_base64");
+            if (b64_node >= 0) {
+                const char *bs; size_t bl;
+                if (json_get_str(b64_node, &bs, &bl)) {
+                    /* 原地 base64 解码: 解码结果 ≤ 编码长度, 覆盖 resp 开头 */
+                    size_t decoded = 0;
+                    if (base64_decode(bs, bl, resp, resp_cap, &decoded)) {
+                        *resp_len = decoded;
+                        return 0;
+                    }
+                    plog(LOG_ERROR, "host_request: body_base64 decode failed");
+                    return -4;
+                }
+            }
+        }
         *resp_len = out_len;
         return 0;
     }
