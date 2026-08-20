@@ -1,0 +1,51 @@
+{
+  "$schema": "https://dian115.example/schemas/plugin-manifest-v1.json",
+  "schema_version": 1,
+  "id": "dev.fruits.doubanwish",
+  "name": "豆瓣想看自动订阅",
+  "version": "0.1.0",
+  "description": "直连豆瓣网页监控用户的想看列表，自动在 DIAN115 中创建订阅",
+  "default_locale": "zh-CN",
+  "publisher": {
+    "name": "fruits",
+    "key_id": "ed25519:XOgpd9m3bYatxKU3XYscn9HYS29dqxm7fw9pIrAC2GM"
+  },
+  "compatibility": {
+    "dian115": ">=3.9.0 <4.0.0",
+    "plugin_api": "^1.0"
+  },
+  "runtime": {
+    "kind": "wasm",
+    "entry": "runtime/plugin.wasm",
+    "abi": "dian115:plugin@1",
+    "memory_mb": 32,
+    "timeout_ms": 30000,
+    "background_timeout_ms": 300000,
+    "max_concurrency": 1
+  },
+  "permissions": {
+    "capabilities": [
+      {"capability": "network.http", "reason": "直连豆瓣网页获取想看列表、调用 TMDB API 解析影视 ID"},
+      {"capability": "subscriptions.read", "reason": "读取订阅配置以选择合适的 profile_ref"},
+      {"capability": "subscriptions.create", "reason": "为豆瓣想看中的条目自动创建订阅"},
+      {"capability": "storage.kv", "reason": "持久化插件配置和已处理的豆瓣条目历史，用于去重"},
+      {"capability": "scheduler.register", "reason": "注册定时任务 sync_wishlist，定期同步"},
+      {"capability": "notifications.plugin.send", "reason": "同步完成或失败时向用户推送通知"}
+    ]
+  },
+  "jobs": [
+    {
+      "id": "sync_wishlist",
+      "handler": "sync",
+      "default_schedule": "17 8 * * *",
+      "allow_overlap": false
+    }
+  ],
+  "ui": {
+    "schema": "ui/schema.json"
+  },
+  "homepage": "https://github.com/fruits/dian_plugin_douban",
+  "repository": "https://github.com/fruits/dian_plugin_douban",
+  "license": "MIT",
+  "tags": ["douban", "subscription", "wasm"]
+}

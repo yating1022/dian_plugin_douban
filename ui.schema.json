@@ -1,0 +1,101 @@
+{
+  "$schema": "https://dian115.example/schemas/plugin-ui-v1.json",
+  "schema_version": 1,
+  "navigation": {
+    "title": "豆瓣想看自动订阅",
+    "icon": "heart",
+    "requires_capabilities": ["subscriptions.create", "network.http", "storage.kv"]
+  },
+  "views": [
+    {
+      "id": "main",
+      "title": "设置",
+      "sections": [
+        {
+          "type": "form",
+          "id": "settings_form",
+          "title": "同步设置",
+          "description": "填写豆瓣用户 ID 与 TMDB API Key，保存后定时同步豆瓣想看列表",
+          "source": "state.config",
+          "submit_action": "save_config",
+          "submit_label": "保存",
+          "presentation": { "variant": "card" },
+          "fields": [
+            {
+              "key": "userids",
+              "label": "豆瓣用户 ID（每行一个）",
+              "control": "textarea",
+              "required": true,
+              "max_length": 5000,
+              "description": "需要监控想看列表的豆瓣用户 ID，每行一个（插件直连豆瓣公开页抓取）"
+            },
+            {
+              "key": "tmdb_api_key",
+              "label": "TMDB API Key",
+              "control": "text",
+              "required": false,
+              "max_length": 200,
+              "description": "用于把豆瓣标题解析为 TMDB ID（https://www.themoviedb.org/settings/api 申请）"
+            },
+            {
+              "key": "media_types",
+              "label": "媒体类型过滤",
+              "control": "multiselect",
+              "options": [
+                { "label": "电影", "value": "movie" },
+                { "label": "电视剧", "value": "tv" }
+              ],
+              "description": "只订阅勾选的类型；不勾选则全部跳过"
+            },
+            {
+              "key": "enabled",
+              "label": "启用自动订阅",
+              "control": "switch",
+              "description": "关闭后不会执行同步"
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "id": "sync_actions",
+          "title": "立即同步",
+          "description": "手动触发一次同步，检查所有配置用户的豆瓣想看列表",
+          "actions": [
+            {
+              "id": "run_sync",
+              "label": "立即同步",
+              "icon": "refresh",
+              "style": "primary",
+              "confirm": {
+                "title": "立即同步",
+                "message": "将抓取所有配置用户的豆瓣想看列表并创建订阅，确认继续？"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "已处理记录",
+      "sections": [
+        {
+          "type": "table",
+          "id": "history_table",
+          "title": "已处理的豆瓣条目",
+          "source": "state.history",
+          "row_key": "doubanid",
+          "page_size": 50,
+          "presentation": { "variant": "table" },
+          "columns": [
+            { "key": "doubanid", "label": "豆瓣ID", "format": "text" },
+            { "key": "title", "label": "标题", "format": "text" },
+            { "key": "tmdb_id", "label": "TMDB ID", "format": "number" },
+            { "key": "media_type", "label": "类型", "format": "text" },
+            { "key": "status", "label": "状态", "format": "status" }
+          ]
+        }
+      ]
+    }
+  ]
+}

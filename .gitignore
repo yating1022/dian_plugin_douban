@@ -1,0 +1,11 @@
+# 工具链与依赖
+.toolchain/
+node_modules/
+clang-20_*.deb
+
+# 签名私钥 — 绝不能提交！
+dist/signature_private_key.pem
+
+# 打包临时产物
+dist/runtime/
+__pycache__/
