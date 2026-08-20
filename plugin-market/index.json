@@ -1,0 +1,48 @@
+{
+  "$schema": "./index.schema.json",
+  "schema_version": 1,
+  "repository": {
+    "id": "yating1022.dian_plugin_douban",
+    "name": "豆瓣想看自动订阅",
+    "homepage": "https://github.com/yating1022/dian_plugin_douban"
+  },
+  "plugins": [
+    {
+      "id": "dev.fruits.doubanwish",
+      "name": "豆瓣想看自动订阅",
+      "version": "0.1.0",
+      "description": "直连豆瓣网页监控用户的想看列表，自动在 DIAN115 中创建订阅",
+      "author": "FruitSalvage",
+      "homepage": "https://github.com/yating1022/dian_plugin_douban",
+      "package_url": "https://github.com/yating1022/dian_plugin_douban/releases/download/v0.1.0/dian_plugin_douban.d115p",
+      "icon_url": "",
+      "sha256": "24cf0d4d4a7b3b7c3dbe93d8925659fa2c38cb9764fec80e40f669e3488ec3aa",
+      "capabilities": [
+        {
+          "capability": "network.http",
+          "reason": "直连豆瓣网页获取想看列表、调用 TMDB API 解析影视 ID"
+        },
+        {
+          "capability": "subscriptions.read",
+          "reason": "读取订阅配置以选择合适的 profile_ref"
+        },
+        {
+          "capability": "subscriptions.create",
+          "reason": "为豆瓣想看中的条目自动创建订阅"
+        },
+        {
+          "capability": "storage.kv",
+          "reason": "持久化插件配置和已处理的豆瓣条目历史，用于去重"
+        },
+        {
+          "capability": "scheduler.register",
+          "reason": "注册定时任务 sync_wishlist，定期同步"
+        },
+        {
+          "capability": "notifications.plugin.send",
+          "reason": "同步完成或失败时向用户推送通知"
+        }
+      ]
+    }
+  ]
+}
